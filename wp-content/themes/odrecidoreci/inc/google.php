@@ -46,6 +46,13 @@ add_action(
 			return;
 		}
 		$ids = odr_analytics_ids();
+		// Skip the built-in loader for an ID that is already loaded by pasted code.
+		$pasted = (string) odr_opt( 'code_head' ) . (string) odr_opt( 'code_footer' );
+		foreach ( array( 'ga4', 'gtm' ) as $odr_kind ) {
+			if ( $ids[ $odr_kind ] && false !== stripos( $pasted, $ids[ $odr_kind ] ) ) {
+				$ids[ $odr_kind ] = '';
+			}
+		}
 		if ( ! $ids['ga4'] && ! $ids['gtm'] ) {
 			return;
 		}
@@ -96,4 +103,59 @@ document.addEventListener('wpcf7mailsent',function(e){
 		<?php
 	},
 	100
+);
+
+/**
+ * Whether tracking code may be printed (logged-in editors are not tracked).
+ *
+ * @return bool
+ */
+function odr_tracking_allowed() {
+	return ! ( is_user_logged_in() && current_user_can( 'edit_posts' ) );
+}
+
+/**
+ * Raw code from "Podešavanja sajta → Google i SEO" (head, body open, footer).
+ * Only administrators can edit the options page, so the code is printed as entered.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( odr_tracking_allowed() && trim( (string) odr_opt( 'code_head' ) ) ) {
+			echo "\n" . trim( (string) odr_opt( 'code_head' ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	},
+	98
+);
+
+add_action(
+	'wp_body_open',
+	function () {
+		if ( ! odr_tracking_allowed() ) {
+			return;
+		}
+		$code = trim( (string) odr_opt( 'code_body' ) );
+		$gtm  = odr_analytics_ids()['gtm'];
+		// GTM's standard <noscript> fallback, unless the pasted body code already has it.
+		if ( $gtm && false === stripos( $code, 'ns.html?id=' . $gtm ) ) {
+			printf(
+				'<noscript><iframe src="%s" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n",
+				esc_url( 'https://www.googletagmanager.com/ns.html?id=' . $gtm )
+			);
+		}
+		if ( $code ) {
+			echo $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	},
+	1
+);
+
+add_action(
+	'wp_footer',
+	function () {
+		if ( odr_tracking_allowed() && trim( (string) odr_opt( 'code_footer' ) ) ) {
+			echo "\n" . trim( (string) odr_opt( 'code_footer' ) ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	},
+	101
 );

@@ -107,3 +107,4 @@ Svi tekstovi se menjaju iz admina (ACF), a seed (`bin/seed.php`) ih upisuje. Nij
 - **robots.txt, 404 pravila i preusmerenja na mala slova:** `wp-content/themes/odrecidoreci/inc/crawl.php`.
 - **Veza sa Yoast-om:** `wp-content/themes/odrecidoreci/inc/yoast.php`.
 - **JSON-LD:** `wp-content/themes/odrecidoreci/inc/seo.php`.
+- **Analitika i GTM:** *Podešavanja sajta → Google i SEO*. Za GA4 i GTM dovoljno je upisati ID, a tema ga učitava odloženo i sama dodaje GTM `<noscript>`. Kod koji se lepi u celosti (Meta Pixel, Hotjar, ceo GTM snippet) ide u polja „Kod u `<head>`”, „Kod odmah posle `<body>`” i „Kod pre `</body>`”. Ako nalepljeni kod sadrži isti GA4/GTM ID, ugrađeno učitavanje se preskače, pa se tag ne učita dvaput.
