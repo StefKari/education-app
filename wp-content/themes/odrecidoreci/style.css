@@ -1,0 +1,13 @@
+/*
+Theme Name: Od reči do reči
+Theme URI: https://odrecidoreci.rs
+Author: Smartweb
+Description: Prilagođena tema za edukativni centar OD REČI DO REČI. Sadržaj se uređuje kroz ACF (Podešavanja sajta i polja na stranicama). Stilovi se grade Tailwind-om (npm run build).
+Version: 1.0.0
+Requires at least: 6.4
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+Text Domain: odrecidoreci
+*/
+
+/* Styles live in assets/css/main.css (built from assets/src/main.css). */

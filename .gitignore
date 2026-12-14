@@ -1,0 +1,51 @@
+# --- Secrets / environment ---
+wp-config.php
+.env
+*.sql
+*.sql.gz
+local-xdebuginfo.php
+
+# --- Archives & backups ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.bak
+*.wpress
+wpfm-private-backups/
+wp-content/ai1wm-backups/
+wp-content/backup*/
+wp-content/updraft/
+
+# --- Cache / generated ---
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/wflogs/
+wp-content/debug.log
+wp-content/uploads/cache/
+wp-content/uploads/wpcf7_uploads/
+wp-content/uploads/wpcf7_captcha/
+*.log
+.cache/
+.sass-cache/
+
+# --- Node / build tooling ---
+node_modules/
+npm-debug.log*
+
+# --- Large media ---
+*.mp4
+*.mov
+*.avi
+*.psd
+*.ai
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
