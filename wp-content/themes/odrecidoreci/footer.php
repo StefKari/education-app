@@ -68,6 +68,28 @@ $odr_contact = odr_contact();
 	</div>
 </footer>
 
+<?php
+$odr_cta_contact = odr_opt( 'mobile_cta_contact', 'Kontakt' );
+$odr_cta_call    = odr_opt( 'mobile_cta_call', 'Pozovite nas' );
+$odr_cta_phone   = odr_contact()['phone_href'];
+if ( $odr_cta_contact || ( $odr_cta_call && $odr_cta_phone ) ) :
+	?>
+	<nav class="mobile-cta fixed inset-x-0 bottom-0 z-40 flex gap-3 px-4 pt-3 lg:hidden" aria-label="Brzi kontakt">
+		<?php if ( $odr_cta_contact ) : ?>
+			<a href="<?php echo esc_url( odr_contact_url() . '#formular' ); ?>" class="mobile-cta-btn">
+				<?php echo odr_icon( 'mail', 'h-5 w-5' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo esc_html( $odr_cta_contact ); ?>
+			</a>
+		<?php endif; ?>
+		<?php if ( $odr_cta_call && $odr_cta_phone ) : ?>
+			<a href="<?php echo esc_attr( $odr_cta_phone ); ?>" class="mobile-cta-btn">
+				<?php echo odr_icon( 'phone', 'h-5 w-5' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo esc_html( $odr_cta_call ); ?>
+			</a>
+		<?php endif; ?>
+	</nav>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

@@ -166,6 +166,8 @@ add_action(
 					odr_f( $p, 'text', 'footer_copyright', 'Copyright', array( 'instructions' => 'Godina se dodaje automatski.' ) ),
 					odr_f( $p, 'text', 'footer_credit_text', 'Potpis autora (footer)', array( 'wrapper' => array( 'width' => 50 ), 'default_value' => 'Kari', 'instructions' => 'Prikazuje se kao „Created by: …”. Prazno = bez potpisa.' ) ),
 					odr_f( $p, 'url', 'footer_credit_url', 'Link autora', array( 'wrapper' => array( 'width' => 50 ), 'default_value' => 'https://www.linkedin.com/in/stefan-karadzic-25409319a/' ) ),
+					odr_f( $p, 'text', 'mobile_cta_contact', 'Telefon: dugme ka formularu', array( 'wrapper' => array( 'width' => 50 ), 'default_value' => 'Kontakt', 'instructions' => 'Dugmad na dnu ekrana na telefonu. Prazno = dugme se ne prikazuje.' ) ),
+					odr_f( $p, 'text', 'mobile_cta_call', 'Telefon: dugme za poziv', array( 'wrapper' => array( 'width' => 50 ), 'default_value' => 'Pozovite nas' ) ),
 					odr_f( $p, 'textarea', 'seo_default_description', 'Podrazumevani SEO opis', array( 'rows' => 2, 'instructions' => 'Koristi se kada stranica nema svoj SEO opis.' ) ),
 					odr_f( $p, 'image', 'seo_default_image', 'Podrazumevana slika za deljenje (Open Graph)' ),
 

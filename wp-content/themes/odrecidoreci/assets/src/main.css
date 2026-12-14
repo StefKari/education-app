@@ -521,3 +521,31 @@
   .gal-ticker-list, .gal-words, .gal-track { animation: none; }
   .gal-strip { overflow-x: auto; }
 }
+
+/* Mobile quick-contact bar: two translucent navy buttons pinned to the bottom of the screen. */
+.mobile-cta { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+.mobile-cta-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  background: color-mix(in oklab, var(--navy) 82%, transparent);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s;
+}
+.mobile-cta-btn:hover, .mobile-cta-btn:focus-visible { background: var(--navy); }
+.mobile-cta-btn svg { color: var(--gold); }
+@media (max-width: 1023px) {
+  /* Keep the footer readable above the fixed bar. */
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .menu-open .mobile-cta { display: none; }
+}

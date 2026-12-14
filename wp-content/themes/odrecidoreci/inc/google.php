@@ -81,29 +81,7 @@ add_action(
 	99
 );
 
-/**
- * Track contact-form submissions as a GA4 conversion event ("generate_lead").
- */
-add_action(
-	'wp_footer',
-	function () {
-		if ( ! is_page_template( 'page-templates/kontakt.php' ) ) {
-			return;
-		}
-		$ids = odr_analytics_ids();
-		if ( ! $ids['ga4'] && ! $ids['gtm'] ) {
-			return;
-		}
-		?>
-<script>
-document.addEventListener('wpcf7mailsent',function(e){
-	if(window.gtag){gtag('event','generate_lead',{form_id:String(e.detail.contactFormId)});}
-});
-</script>
-		<?php
-	},
-	100
-);
+// Form submissions are tracked in assets/js/main.js (dataLayer / gtag event "create_lead").
 
 /**
  * Whether tracking code may be printed (logged-in editors are not tracked).

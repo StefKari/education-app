@@ -44,6 +44,23 @@
 		});
 	}
 
+	// Analytics: a successfully sent Contact Form 7 submission becomes a "create_lead" event.
+	// Pushed to the dataLayer for Google Tag Manager and, when GA4 runs through gtag, sent directly.
+	// Only non-personal data is attached (form id and chosen package).
+	document.addEventListener('wpcf7mailsent', function (e) {
+		var detail = e.detail || {};
+		var paket = '';
+		(detail.inputs || []).forEach(function (input) {
+			if (input.name === 'paket') paket = input.value;
+		});
+		var params = { form_id: String(detail.contactFormId || ''), paket: paket, page_path: location.pathname };
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push(Object.assign({ event: 'create_lead' }, params));
+		if (typeof window.gtag === 'function') {
+			window.gtag('event', 'create_lead', params);
+		}
+	});
+
 	// Scroll reveal.
 	var items = document.querySelectorAll('.reveal');
 	if (!('IntersectionObserver' in window)) {

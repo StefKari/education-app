@@ -21,7 +21,7 @@ $odr_info    = array(
 ?>
 <section class="container-x grid gap-10 py-20 lg:grid-cols-3">
 	<div class="reveal lg:col-span-2">
-		<div class="odr-form rounded-2xl border border-border bg-card p-6 shadow-soft md:p-10">
+		<div id="formular" class="odr-form scroll-mt-28 rounded-2xl border border-border bg-card p-6 shadow-soft md:p-10">
 			<h2 class="text-4xl"><?php echo esc_html( odr_field( 'form_title', 'Formular za upis' ) ); ?></h2>
 			<div class="gold-line mb-8 mt-4" aria-hidden="true"></div>
 			<?php
