@@ -229,6 +229,7 @@ $opts  = array(
 	'vision_title'            => 'Vizija',
 	'vision_text'             => 'Težimo da naša učionica bude mesto gde učenici grade sigurnost i trajno znanje i ne plaše se da pogreše.',
 	'about_link_text'         => 'Saznaj više →',
+	'google_gtm_id'           => 'GTM-5WWC6TRD',
 	'subjects_eyebrow'        => 'Predmeti',
 	'subjects_title'          => 'Šta učimo',
 	'subjects_summary'        => 'U centru OD REČI DO REČI učimo srpski jezik i književnost i matematiku, predmete koji se polažu na maloj maturi, ali i redovno školsko gradivo. Individualno držimo i časove hemije, fizike i engleskog jezika, uživo ili onlajn, prilagođene tempu i potrebama svakog učenika.',
