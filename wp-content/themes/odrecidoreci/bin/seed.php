@@ -223,7 +223,7 @@ $opts  = array(
 	'about_eyebrow'           => 'O nama',
 	'about_title'             => 'Ko smo mi?',
 	'about_title_alt'         => 'Misija i vizija',
-	'about_intro'             => 'Edukativni centar OD REČI DO REČI nastao je iz želje da, uz podršku i strpljenje, izgradimo sigurno znanje i samopouzdanje kod svakog učenika. Iza našeg imena stoje dugogodišnje iskustvo, posvećen rad sa decom i puno truda. Najveća potvrda našeg rada su stvarni rezultati đaka i poverenje roditelja, zahvaljujući kojem najveći broj đaka dolazi upravo po preporuci!',
+	'about_intro'             => "Edukativni centar OD REČI DO REČI nastao je iz želje da, uz podršku i strpljenje, izgradimo sigurno znanje i samopouzdanje kod svakog učenika. Na Voždovcu u Beogradu radimo sa osnovcima i srednjoškolcima, individualno i u malim grupama od 4 do 6 učenika.\nIza našeg imena stoje dugogodišnje iskustvo, posvećen rad sa decom i puno truda. Najveća potvrda našeg rada su stvarni rezultati đaka i poverenje roditelja, zahvaljujući kojem najveći broj đaka dolazi upravo po preporuci!",
 	'mission_title'           => 'Misija',
 	'mission_text'            => 'Naša misija je da kroz strpljiv, sistematičan i redovan rad izgradimo trajno znanje i time pomognemo đacima da steknu sigurnost u sebe, razumeju gradivo i ostvare svoj pun potencijal.',
 	'vision_title'            => 'Vizija',
@@ -231,6 +231,7 @@ $opts  = array(
 	'about_link_text'         => 'Saznaj više →',
 	'subjects_eyebrow'        => 'Predmeti',
 	'subjects_title'          => 'Šta učimo',
+	'subjects_summary'        => 'U centru OD REČI DO REČI učimo srpski jezik i književnost i matematiku, predmete koji se polažu na maloj maturi, ali i redovno školsko gradivo. Individualno držimo i časove hemije, fizike i engleskog jezika, uživo ili onlajn, prilagođene tempu i potrebama svakog učenika.',
 	'subjects'                => array(
 		array(
 			'name'  => 'SRPSKI JEZIK I KNJIŽEVNOST',
@@ -254,6 +255,7 @@ $opts  = array(
 	'teaching_eyebrow'        => 'Pripremna nastava',
 	'teaching_title'          => 'Kako radimo',
 	'teaching_text'           => 'Priprema za malu maturu',
+	'teaching_summary'        => 'Pripremna nastava za malu maturu održava se vikendom, uživo, u grupama od 4 do 6 učenika, a čas traje 90 minuta. Počinjemo inicijalnim testom, sistematično obrađujemo srpski jezik i matematiku uz domaće zadatke i mesečna testiranja, a završavamo simulacijama prijemnog ispita. Roditelji svakog meseca dobijaju izveštaj.',
 	'teaching_stats'          => array(
 		array( 'value' => '90 minuta', 'label' => 'Trajanje časa', 'icon' => 'clock-3' ),
 		array( 'value' => 'Uživo', 'label' => 'Posvećen rad sa iskusnim predavačima', 'icon' => 'presentation' ),
@@ -270,6 +272,10 @@ $opts  = array(
 	'packages'                => array(
 		array(
 			'name'        => 'Osnovni',
+			'table_lessons'  => '22 dvočasa',
+			'table_subjects' => 'Srpski jezik ili matematika',
+			'table_format'   => 'Uživo, grupno',
+			'table_group'    => "$group učenika",
 			'price'       => 'Cena uskoro',
 			'unit'        => '',
 			'features'    => "22 dvočasa\nJedan predmet – srpski jezik ili matematika\nRad uživo\nRedovna testiranja\nIzveštaji o radu učenika\nDomaći zadaci\nPodsticajna grupna atmosfera",
@@ -279,6 +285,10 @@ $opts  = array(
 		),
 		array(
 			'name'        => 'Premijum',
+			'table_lessons'  => '44 dvočasa',
+			'table_subjects' => 'Srpski jezik i matematika',
+			'table_format'   => 'Uživo, grupno',
+			'table_group'    => "$group učenika",
 			'price'       => 'Cena uskoro',
 			'unit'        => '',
 			'features'    => "44 dvočasa\nOba predmeta – srpski jezik i matematika\nUživo u veoma malim grupama ($group đaka)\nObavezni domaći zadaci\nRedovna testiranja\nIzveštaji o radu učenika\nPodsticajna grupna atmosfera",
@@ -288,6 +298,10 @@ $opts  = array(
 		),
 		array(
 			'name'        => 'Individualni čas',
+			'table_lessons'  => 'Po dogovoru',
+			'table_subjects' => 'Srpski, matematika, hemija, fizika, engleski',
+			'table_format'   => 'Uživo ili onlajn',
+			'table_group'    => '1 učenik',
 			'price'       => '3.000',
 			'unit'        => 'dvočas',
 			'features'    => "Rad potpuno prilagođen učeniku\nRad uživo ili onlajn\nObavezni domaći zadaci\nRedovna testiranja\nIzveštaji o radu učenika",
@@ -297,6 +311,7 @@ $opts  = array(
 		),
 	),
 	'payment_note'            => 'Mogućnost plaćanja u celosti ili na rate. Za uplate u celosti odobravamo 10% popusta.',
+	'packages_table_title'    => 'Uporedni pregled paketa',
 	'values_eyebrow'          => 'Vrednosti',
 	'values_title'            => 'Ono u šta verujemo',
 	'values'                  => array(
@@ -317,12 +332,12 @@ $opts  = array(
 	'faq_eyebrow'             => 'Pitanja',
 	'faq_title'               => 'Česta pitanja',
 	'faq'                     => array(
-		array( 'question' => 'Koliko polaznika ima u grupi i kada se organizuje nastava?', 'answer' => 'Časovi se održavaju vikendom. Radimo u veoma malim grupama, od 4 do 6 đaka. Takva organizacija nam omogućava da se maksimalno posvetimo svakom đaku, da svako dete bude aktivno uključeno na času i kvalitetno savlada gradivo.' ),
-		array( 'question' => 'Kakvo predznanje je potrebno da bi se dete upisalo na program pripremne nastave?', 'answer' => 'Naš program je osmišljen tako da krećemo od samih osnova i detaljno prelazimo celokupno gradivo. Zbog toga predznanje deteta nije preduslov za upis.' ),
+		array( 'question' => 'Koliko polaznika ima u grupi i kada se organizuje nastava?', 'answer' => 'Časovi se održavaju vikendom. Radimo u veoma malim grupama, od 4 do 6 đaka. Jedan čas traje 90 minuta i održava se uživo, sa iskusnim predavačima. Takva organizacija nam omogućava da se maksimalno posvetimo svakom đaku, da svako dete bude aktivno uključeno na času i kvalitetno savlada gradivo.' ),
+		array( 'question' => 'Kakvo predznanje je potrebno da bi se dete upisalo na program pripremne nastave?', 'answer' => 'Predznanje deteta nije preduslov za upis. Program pripremne nastave osmišljen je tako da krećemo od samih osnova i detaljno prelazimo celokupno gradivo iz srpskog jezika i matematike. Na prvom času radimo ulazno testiranje, kako bismo procenili trenutni nivo znanja i od početka pratili napredak svakog učenika.' ),
 		array( 'question' => 'Da li se đaci testiraju na programu pripremne nastave?', 'answer' => 'Da. Na početku prvog časa radi se ulazno testiranje radi procene trenutnog nivoa znanja. Kasnije učenici na kraju svakog meseca imaju redovna testiranja koja obuhvataju celokupno do tada pređeno gradivo. Na taj način redovno pratimo napredak i postepeno gradimo sigurnost za završni ispit.' ),
-		array( 'question' => 'Šta ako je dete sprečeno da dođe na čas zbog bolesti ili drugih neplaniranih okolnosti?', 'answer' => 'Kada se desi da je učenik sprečen da prisustvuje času, dostavljamo materijal sa časa kako bi nadoknadio gradivo i kako ne bi gubio kontinuitet u radu.' ),
-		array( 'question' => 'Da li đaci dobijaju domaće zadatke?', 'answer' => 'Da. Domaći zadaci su obavezni posle svakog časa. Na početku narednog časa zajedno prolazimo kroz zadatke i pojašnjavamo sve što je bilo nejasno.' ),
-		array( 'question' => 'Da li je moguće individualno se pripremati za malu maturu?', 'answer' => 'Da, moguće je. Individualna priprema se u potpunosti prilagođava tempu i potrebama učenika, uz fleksibilnije termine.' ),
+		array( 'question' => 'Šta ako je dete sprečeno da dođe na čas zbog bolesti ili drugih neplaniranih okolnosti?', 'answer' => 'Kada je učenik sprečen da prisustvuje času zbog bolesti ili drugih neplaniranih okolnosti, dostavljamo mu materijal sa tog časa. Tako može da nadoknadi propušteno gradivo i ne gubi kontinuitet u radu. Sve što je ostalo nejasno pojašnjavamo na početku narednog časa, kada zajedno prolazimo kroz domaće zadatke.' ),
+		array( 'question' => 'Da li đaci dobijaju domaće zadatke?', 'answer' => 'Da. Domaći zadaci su obavezni posle svakog časa. Na početku narednog časa zajedno prolazimo kroz zadatke i pojašnjavamo sve što je bilo nejasno. Redovnost u izradi domaćih zadataka deo je mesečnog izveštaja koji roditelji dobijaju na mejl, zajedno sa pregledom pređenog gradiva i odnosom učenika prema radu.' ),
+		array( 'question' => 'Da li je moguće individualno se pripremati za malu maturu?', 'answer' => 'Da, moguće je. Individualna priprema se u potpunosti prilagođava tempu i potrebama učenika, uz fleksibilnije termine. Nastava se održava uživo ili onlajn, a cena individualnog dvočasa je 3.000 dinara. Kao i u grupi, učenik ima obavezne domaće zadatke, redovna testiranja i mesečne izveštaje o radu.' ),
 	),
 );
 foreach ( $opts as $name => $value ) {
@@ -345,8 +360,6 @@ $page_fields = array(
 		'home_label_1'       => 'REČ',
 		'home_label_2'       => 'BROJ',
 		'home_label_3'       => 'ZNANJE',
-		'seo_title'          => 'OD REČI DO REČI – Priprema za malu maturu',
-		'seo_description'    => 'Pripremna nastava za malu maturu – po preporuci onih koji su već ostvarili svoje rezultate.',
 	),
 	'o-nama'   => array(
 		'hero_eyebrow'     => 'O nama',
@@ -358,8 +371,7 @@ $page_fields = array(
 		'story_image'      => $ids['hero'],
 		'story_eyebrow'    => 'Naša priča',
 		'story_title'      => 'OD REČI DO REČI',
-		'story_content'    => '<p>' . $opts['about_intro'] . '</p><p>Radimo sa učenicima osnovnih i srednjih škola. Pripremamo đake za prijemne ispite, ali im takođe pomažemo i u savladavanju redovnog školskog gradiva.</p><p>Nastava se organizuje individualno i u malim grupama.</p><p>Na kraju svakog meseca roditeljima na mejl dostavljamo detaljan izveštaj o napretku svakog učenika. Izveštaj obuhvata pregled pređenog gradiva, redovnost u izradi domaćih zadataka, opšti utisak i odnos prema radu, kao i jasne smernice šta je potrebno dodatno utvrditi.</p>',
-		'seo_description'  => 'Upoznajte misiju, viziju i vrednosti edukativnog centra OD REČI DO REČI.',
+		'story_content'    => '<p>' . str_replace( "\n", '</p><p>', $opts['about_intro'] ) . '</p><p>Radimo sa učenicima osnovnih i srednjih škola. Pripremamo đake za prijemne ispite, ali im takođe pomažemo i u savladavanju redovnog školskog gradiva.</p><p>Nastava se organizuje individualno i u malim grupama.</p><p>Na kraju svakog meseca roditeljima na mejl dostavljamo detaljan izveštaj o napretku svakog učenika. Izveštaj obuhvata pregled pređenog gradiva, redovnost u izradi domaćih zadataka, opšti utisak i odnos prema radu, kao i jasne smernice šta je potrebno dodatno utvrditi.</p>',
 	),
 	'predmeti' => array(
 		'hero_eyebrow'     => 'Predmeti',
@@ -369,7 +381,6 @@ $page_fields = array(
 		'hero_image_style' => 'soft',
 		'hero_center'      => 0,
 		'subject_label'    => 'Predmet',
-		'seo_description'  => 'Srpski jezik i književnost, matematika, hemija, fizika i engleski — program i pristup radu.',
 	),
 	'nastava'  => array(
 		'hero_eyebrow'     => 'Pripremna nastava',
@@ -380,7 +391,6 @@ $page_fields = array(
 		'hero_center'      => 0,
 		'teaching_image'   => $ids['group'],
 		'step_label'       => 'Korak',
-		'seo_description'  => 'Priprema za malu maturu kroz temeljnu obradu gradiva, domaće zadatke i redovna testiranja.',
 	),
 	'paketi'   => array(
 		'hero_eyebrow'     => 'Paketi',
@@ -389,8 +399,6 @@ $page_fields = array(
 		'hero_image'       => $ids['pack'],
 		'hero_image_style' => 'strong',
 		'hero_center'      => 1,
-		'seo_title'        => 'Paketi i cene | OD REČI DO REČI',
-		'seo_description'  => 'Grupni paketi za pripremu male mature i individualni časovi prilagođeni učeniku.',
 	),
 	'galerija' => array(
 		'gallery_eyebrow'       => 'Galerija',
@@ -414,7 +422,6 @@ $page_fields = array(
 		),
 		'gallery_cta_title'     => 'Pozovite nas i rezervišite svoje mesto na vreme!',
 		'gallery_cta_button'    => 'Kontaktirajte nas',
-		'seo_description'       => 'Zavirite u učionice edukativnog centra OD REČI DO REČI: male grupe, tabla puna zadataka i prostor u kome je u redu pitati.',
 	),
 	'kontakt'  => array(
 		'hero_eyebrow'     => 'Kontakt / Upis',
@@ -426,8 +433,6 @@ $page_fields = array(
 		'form_title'       => 'Formular za upis',
 		'form_id'          => $form_id,
 		'map_link_text'    => 'Otvori lokaciju na Google mapama',
-		'seo_title'        => 'Kontakt i upis | OD REČI DO REČI',
-		'seo_description'  => 'Kontaktirajte OD REČI DO REČI: Vojvode Stepe 353, Beograd, +381 61 691 5242.',
 	),
 );
 
@@ -446,6 +451,62 @@ foreach ( $page_fields as $slug => $fields ) {
 		}
 		update_field( $key_of[ $name ], $value, $pages[ $slug ] );
 	}
+}
+
+
+/*
+ * SEO titles and descriptions (pattern: main keyword first | brand, title max 60, description max 155).
+ */
+$seo_meta = array(
+	'pocetna' => array( 'Priprema za malu maturu Beograd | OD REČI DO REČI', 'Priprema za malu maturu iz srpskog jezika i matematike u grupama od 4 do 6 učenika. Časovi uživo, vikendom, na Voždovcu. Pozovite +381 61 691 5242.', 'priprema za malu maturu' ),
+	'o-nama' => array( 'Edukativni centar Voždovac, Beograd | OD REČI DO REČI', 'Edukativni centar OD REČI DO REČI na Voždovcu: individualna i grupna nastava za osnovce i srednjoškolce, uz mesečne izveštaje o napretku za roditelje.', 'edukativni centar Voždovac' ),
+	'predmeti' => array( 'Časovi srpskog jezika i matematike | OD REČI DO REČI', 'Časovi srpskog jezika i matematike za malu maturu i redovno gradivo, kao i individualni časovi hemije, fizike i engleskog. Vojvode Stepe 353, Beograd.', 'časovi srpskog jezika i matematike' ),
+	'nastava' => array( 'Pripremna nastava za malu maturu | OD REČI DO REČI', 'Pripremna nastava za malu maturu: časovi od 90 minuta, grupe od 4 do 6 učenika, obavezni domaći zadaci, mesečna testiranja i simulacije prijemnog ispita.', 'pripremna nastava za malu maturu' ),
+	'paketi' => array( 'Cene časova i paketi za malu maturu | OD REČI DO REČI', 'Paketi za malu maturu: Osnovni (22 dvočasa), Premijum (44 dvočasa) i individualni čas od 3.000 dinara. Za uplatu u celosti odobravamo 10% popusta.', 'cene časova za malu maturu' ),
+	'galerija' => array( 'Galerija učionica na Voždovcu | OD REČI DO REČI', 'Pogledajte učionice centra OD REČI DO REČI na Voždovcu: male grupe, tabla puna zadataka i prostor u kome je u redu pitati i pogrešiti.', 'učionice OD REČI DO REČI' ),
+	'kontakt' => array( 'Kontakt i upis na pripremnu nastavu | OD REČI DO REČI', 'Upis na pripremnu nastavu za malu maturu: Vojvode Stepe 353, Beograd. Pozovite +381 61 691 5242 ili popunite formular za upis na sajtu.', 'upis na pripremnu nastavu' ),
+);
+foreach ( $seo_meta as $slug => list( $title, $desc, $focus ) ) {
+	update_field( 'field_odr_seo_seo_title', $title, $pages[ $slug ] );
+	update_field( 'field_odr_seo_seo_description', $desc, $pages[ $slug ] );
+	if ( defined( 'WPSEO_VERSION' ) ) {
+		update_post_meta( $pages[ $slug ], '_yoast_wpseo_title', $title );
+		update_post_meta( $pages[ $slug ], '_yoast_wpseo_metadesc', $desc );
+		update_post_meta( $pages[ $slug ], '_yoast_wpseo_focuskw', $focus );
+	}
+}
+
+/*
+ * Yoast SEO settings: no blog, so archives are off; schema comes from the theme.
+ */
+if ( defined( 'WPSEO_VERSION' ) && class_exists( 'WPSEO_Options' ) ) {
+	$yoast = array(
+		'separator'               => 'sc-pipe',
+		'title-page'              => '%%title%% %%sep%% %%sitename%%',
+		'disable-author'          => true,
+		'disable-date'            => true,
+		'disable-post_format'     => true,
+		'disable-attachment'      => true,
+		'noindex-tax-category'    => true,
+		'noindex-tax-post_tag'    => true,
+		'noindex-tax-post_format' => true,
+		'noindex-post'            => true,
+		'company_or_person'       => 'company',
+		'company_name'            => 'OD REČI DO REČI',
+		'company_logo'            => wp_get_attachment_url( $ids['logo'] ),
+		'company_logo_id'         => $ids['logo'],
+		'website_name'            => 'OD REČI DO REČI',
+		'breadcrumbs-enable'      => false,
+	);
+	foreach ( $yoast as $key => $value ) {
+		WPSEO_Options::set( $key, $value );
+	}
+	WPSEO_Options::set( 'opengraph', true );
+	WPSEO_Options::set( 'og_default_image', wp_get_attachment_url( $ids['hero'] ) );
+	WPSEO_Options::set( 'og_default_image_id', $ids['hero'] );
+	WPSEO_Options::set( 'other_social_urls', array( 'https://instagram.com/od.reci.do.reci' ) );
+	WPSEO_Options::set( 'enable_xml_sitemap', true );
+	WP_CLI::log( 'Yoast settings saved' );
 }
 
 flush_rewrite_rules( false );

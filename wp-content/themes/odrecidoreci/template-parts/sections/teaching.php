@@ -17,6 +17,7 @@ $odr_steps    = array_values( array_filter( wp_list_pluck( (array) odr_opt( 'tea
 $odr_eyebrow  = odr_opt( 'teaching_eyebrow', 'Pripremna nastava' );
 $odr_title    = odr_opt( 'teaching_title', 'Kako radimo' );
 $odr_text     = odr_opt( 'teaching_text', 'Priprema za malu maturu' );
+$odr_summary  = odr_opt( 'teaching_summary' );
 
 if ( $odr_detailed ) :
 	$odr_image = $args['image'] ?? 0;
@@ -26,10 +27,12 @@ if ( $odr_detailed ) :
 			<div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 				<div class="reveal max-w-2xl">
 					<p class="eyebrow desktop-eyebrow"><?php echo esc_html( $odr_eyebrow ); ?></p>
-					<h2 class="mt-3 text-4xl md:text-5xl"><?php echo esc_html( $odr_title ); ?></h2>
-					<div class="gold-line mt-5" aria-hidden="true"></div>
-					<?php if ( $odr_text ) : ?>
-						<p class="mt-5 leading-relaxed text-muted-foreground md:text-2xl md:font-semibold md:text-navy"><?php echo esc_html( $odr_text ); ?></p>
+					<h2 class="mt-3 text-4xl md:text-5xl"><?php echo esc_html( $odr_title ); ?><?php if ( $odr_text ) : ?><span class="sr-only"> – </span><span class="mt-5 block font-sans text-base font-normal leading-relaxed text-muted-foreground md:text-2xl md:font-semibold md:text-navy"><?php echo esc_html( $odr_text ); ?></span><?php endif; ?></h2>
+					<?php if ( ! $odr_text ) : ?>
+						<div class="gold-line mt-5" aria-hidden="true"></div>
+					<?php endif; ?>
+					<?php if ( $odr_summary ) : ?>
+						<p class="mt-5 leading-relaxed text-foreground/80"><?php echo esc_html( $odr_summary ); ?></p>
 					<?php endif; ?>
 				</div>
 				<?php if ( $odr_image ) : ?>
@@ -86,6 +89,7 @@ endif;
 			'eyebrow'   => $odr_eyebrow,
 			'title'     => $odr_title,
 			'text'      => $odr_text,
+			'summary'   => $odr_summary,
 			'prominent' => true,
 		)
 	);

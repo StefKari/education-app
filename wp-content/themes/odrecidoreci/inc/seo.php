@@ -40,7 +40,13 @@ add_filter(
  * @return string
  */
 function odr_meta_description() {
-	$desc = is_singular() ? odr_field( 'seo_description' ) : '';
+	$desc = '';
+	if ( defined( 'WPSEO_VERSION' ) && is_singular() ) {
+		$desc = (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_metadesc', true );
+	}
+	if ( ! $desc && is_singular() ) {
+		$desc = odr_field( 'seo_description' );
+	}
 	if ( ! $desc && is_page() ) {
 		$desc = odr_field( 'hero_text' );
 	}
@@ -369,7 +375,8 @@ function odr_schema_graph() {
 add_action(
 	'wp_head',
 	function () {
-		if ( odr_seo_plugin_active() ) {
+		// Our graph replaces Yoast's schema; other SEO plugins keep their own.
+		if ( odr_seo_plugin_active() && ! defined( 'WPSEO_VERSION' ) ) {
 			return;
 		}
 		$data = array(

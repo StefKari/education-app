@@ -207,13 +207,16 @@
 .skip-link:focus { top: 1rem; }
 
 /* Header */
-.site-header.is-scrolled { border-color: var(--color-border); background: color-mix(in oklab, var(--card) 95%, transparent); box-shadow: var(--shadow-soft); backdrop-filter: blur(8px); }
+/* No backdrop-filter: it would turn the header into the containing block of the fixed mobile menu. */
+.site-header.is-scrolled { border-color: var(--color-border); background: var(--card); box-shadow: var(--shadow-soft); }
 .nav-link[aria-current="page"] { color: var(--teal); }
-.mobile-menu-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-.mobile-menu-panel { transform: translateX(100%); visibility: hidden; transition: transform 0.3s, visibility 0s linear 0.3s; }
-.menu-open .mobile-menu-overlay { opacity: 1; pointer-events: auto; }
-.menu-open .mobile-menu-panel { transform: none; visibility: visible; box-shadow: var(--shadow-lift); transition: transform 0.3s, visibility 0s; }
-.menu-open { overflow: hidden; }
+@media (max-width: 1023px) {
+  .mobile-menu-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .mobile-menu-panel { transform: translateX(100%); visibility: hidden; transition: transform 0.3s, visibility 0s linear 0.3s; }
+  .menu-open .mobile-menu-overlay { opacity: 1; pointer-events: auto; }
+  .menu-open .mobile-menu-panel { transform: none; visibility: visible; box-shadow: var(--shadow-lift); transition: transform 0.3s, visibility 0s; }
+  .menu-open { overflow: hidden; }
+}
 
 .portrait-hero-image {
   display: block;

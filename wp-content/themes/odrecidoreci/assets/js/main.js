@@ -19,7 +19,7 @@
 
 	// Mobile menu.
 	var openBtn = document.querySelector('[data-menu-open]');
-	var panel = document.getElementById('mobilni-meni');
+	var panel = document.getElementById('glavni-meni');
 	if (openBtn && panel) {
 		var setOpen = function (open) {
 			root.classList.toggle('menu-open', open);
@@ -37,6 +37,10 @@
 		});
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape' && root.classList.contains('menu-open')) setOpen(false);
+		});
+		// Close the panel when a link inside it is followed.
+		panel.querySelectorAll('a').forEach(function (a) {
+			a.addEventListener('click', function () { root.classList.remove('menu-open'); });
 		});
 	}
 

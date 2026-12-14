@@ -20,6 +20,7 @@ if ( ! $odr_subjects ) {
 			array(
 				'eyebrow' => odr_opt( 'subjects_eyebrow', 'Predmeti' ),
 				'title'   => odr_opt( 'subjects_title', 'Šta učimo' ),
+				'summary' => odr_opt( 'subjects_summary' ),
 			)
 		);
 		?>

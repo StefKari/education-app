@@ -25,7 +25,7 @@ $odr_contact = odr_contact();
 			<?php endif; ?>
 		</div>
 		<nav aria-labelledby="footer-links-title">
-			<h2 id="footer-links-title" class="text-xl !text-on-dark">Brzi linkovi</h2>
+			<p id="footer-links-title" class="font-serif text-xl font-semibold leading-tight text-on-dark">Brzi linkovi</p>
 			<div class="gold-line mt-3 mb-5 w-10" aria-hidden="true"></div>
 			<ul class="space-y-2 text-sm">
 				<?php foreach ( odr_nav_items() as $odr_item ) : ?>
@@ -34,7 +34,7 @@ $odr_contact = odr_contact();
 			</ul>
 		</nav>
 		<div>
-			<h2 class="text-xl !text-on-dark">Kontakt</h2>
+			<p class="font-serif text-xl font-semibold leading-tight text-on-dark">Kontakt</p>
 			<div class="gold-line mt-3 mb-5 w-10" aria-hidden="true"></div>
 			<address class="not-italic">
 				<ul class="space-y-3 text-sm">

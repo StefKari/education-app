@@ -228,7 +228,7 @@ add_action(
 					odr_tab( $p, 'O nama (sekcija)' ),
 					...odr_heading_fields( $p, 'about' ),
 					odr_f( $p, 'text', 'about_title_alt', 'Naslov na stranici O nama', array( 'instructions' => 'Na stranici O nama sekcija nema uvod, pa koristi ovaj naslov (npr. „Misija i vizija”).' ) ),
-					odr_f( $p, 'textarea', 'about_intro', 'Uvodni tekst (Ko smo mi)', array( 'rows' => 5 ) ),
+					odr_f( $p, 'textarea', 'about_intro', 'Uvodni tekst (Ko smo mi)', array( 'rows' => 5, 'instructions' => 'Svaki red je poseban pasus (preporuka: do 50 reči po pasusu).' ) ),
 					odr_f( $p, 'text', 'mission_title', 'Misija – naslov', array( 'wrapper' => array( 'width' => 30 ) ) ),
 					odr_f( $p, 'textarea', 'mission_text', 'Misija – tekst', array( 'rows' => 3, 'wrapper' => array( 'width' => 70 ) ) ),
 					odr_f( $p, 'text', 'vision_title', 'Vizija – naslov', array( 'wrapper' => array( 'width' => 30 ) ) ),
@@ -237,6 +237,7 @@ add_action(
 
 					odr_tab( $p, 'Predmeti' ),
 					...odr_heading_fields( $p, 'subjects' ),
+					odr_f( $p, 'textarea', 'subjects_summary', 'Kratak odgovor „Šta učimo” (40–80 reči)', array( 'rows' => 3 ) ),
 					odr_f(
 						$p,
 						'repeater',
@@ -255,6 +256,7 @@ add_action(
 
 					odr_tab( $p, 'Pripremna nastava' ),
 					...odr_heading_fields( $p, 'teaching', true ),
+					odr_f( $p, 'textarea', 'teaching_summary', 'Kratak odgovor „Kako radimo” (40–80 reči)', array( 'rows' => 4, 'instructions' => 'Direktan odgovor ispod naslova; Google AI i ChatGPT najčešće citiraju upravo ovakav blok.' ) ),
 					odr_f(
 						$p,
 						'repeater',
@@ -297,10 +299,15 @@ add_action(
 								odr_sf( 'true_false', 'recommended', 'Preporučeno', array( 'ui' => 1, 'wrapper' => array( 'width' => 34 ) ) ),
 								odr_sf( 'text', 'badge', 'Oznaka', array( 'wrapper' => array( 'width' => 33 ), 'default_value' => 'Preporučeno' ) ),
 								odr_sf( 'text', 'button', 'Tekst dugmeta', array( 'wrapper' => array( 'width' => 33 ), 'default_value' => 'Izaberi paket' ) ),
+								odr_sf( 'text', 'table_lessons', 'Tabela: broj dvočasova', array( 'wrapper' => array( 'width' => 25 ) ) ),
+								odr_sf( 'text', 'table_subjects', 'Tabela: predmeti', array( 'wrapper' => array( 'width' => 25 ) ) ),
+								odr_sf( 'text', 'table_format', 'Tabela: način rada', array( 'wrapper' => array( 'width' => 25 ) ) ),
+								odr_sf( 'text', 'table_group', 'Tabela: grupa', array( 'wrapper' => array( 'width' => 25 ) ) ),
 							),
 						)
 					),
 					odr_f( $p, 'textarea', 'payment_note', 'Napomena o plaćanju', array( 'rows' => 2 ) ),
+					odr_f( $p, 'text', 'packages_table_title', 'Naslov uporedne tabele (stranica Paketi)', array( 'instructions' => 'Tabela se pravi iz polja „Tabela: …” kod svakog paketa. Prazno = bez tabele.' ) ),
 
 					odr_tab( $p, 'Vrednosti' ),
 					...odr_heading_fields( $p, 'values' ),
