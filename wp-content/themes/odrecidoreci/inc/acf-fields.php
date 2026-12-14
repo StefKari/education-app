@@ -175,6 +175,47 @@ add_action(
 					odr_f( $p, 'url', 'contact_instagram_url', 'Instagram link', array( 'wrapper' => array( 'width' => 50 ) ) ),
 					odr_f( $p, 'url', 'contact_maps_url', 'Google mape link' ),
 
+					odr_tab( $p, 'Google i SEO' ),
+					odr_f( $p, 'text', 'google_site_verification', 'Google Search Console – verifikacioni kod', array( 'instructions' => 'Samo vrednost iz content="…" (meta tag metoda), npr. „AbC123…”.' ) ),
+					odr_f( $p, 'text', 'google_ga4_id', 'Google Analytics 4 – Measurement ID', array( 'wrapper' => array( 'width' => 50 ), 'placeholder' => 'G-XXXXXXXXXX' ) ),
+					odr_f( $p, 'text', 'google_gtm_id', 'Google Tag Manager – ID (opciono)', array( 'wrapper' => array( 'width' => 50 ), 'placeholder' => 'GTM-XXXXXXX', 'instructions' => 'Ako je unet GTM, GA4 podesite u GTM-u, a polje GA4 ostavite prazno.' ) ),
+					odr_f( $p, 'text', 'bing_site_verification', 'Bing Webmaster – verifikacioni kod (opciono)' ),
+					odr_f( $p, 'text', 'schema_price_range', 'Raspon cena (strukturisani podaci)', array( 'wrapper' => array( 'width' => 34 ), 'placeholder' => '$$' ) ),
+					odr_f( $p, 'number', 'schema_lat', 'Geo širina', array( 'wrapper' => array( 'width' => 33 ), 'step' => 'any', 'instructions' => 'Iz Google mapa (desni klik na lokaciju).' ) ),
+					odr_f( $p, 'number', 'schema_lng', 'Geo dužina', array( 'wrapper' => array( 'width' => 33 ), 'step' => 'any' ) ),
+					odr_f(
+						$p,
+						'repeater',
+						'schema_hours',
+						'Radno vreme',
+						array(
+							'layout'       => 'table',
+							'button_label' => 'Dodaj termin',
+							'instructions' => 'Prikazuje se Google-u u strukturisanim podacima (lokalni biznis).',
+							'sub_fields'   => array(
+								odr_sf(
+									'checkbox',
+									'days',
+									'Dani',
+									array(
+										'choices' => array(
+											'Monday'    => 'Pon',
+											'Tuesday'   => 'Uto',
+											'Wednesday' => 'Sre',
+											'Thursday'  => 'Čet',
+											'Friday'    => 'Pet',
+											'Saturday'  => 'Sub',
+											'Sunday'    => 'Ned',
+										),
+										'layout'  => 'horizontal',
+									)
+								),
+								odr_sf( 'time_picker', 'opens', 'Od', array( 'display_format' => 'H:i', 'return_format' => 'H:i' ) ),
+								odr_sf( 'time_picker', 'closes', 'Do', array( 'display_format' => 'H:i', 'return_format' => 'H:i' ) ),
+							),
+						)
+					),
+
 					odr_tab( $p, 'Obaveštenje' ),
 					odr_f( $p, 'true_false', 'notice_enabled', 'Prikaži traku sa obaveštenjem na početnoj', array( 'ui' => 1, 'default_value' => 1 ) ),
 					odr_f( $p, 'textarea', 'notice_text', 'Tekst obaveštenja', array( 'rows' => 2, 'instructions' => 'Svaki red se prikazuje kao poseban deo, odvojen tačkom.' ) ),

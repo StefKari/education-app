@@ -16,4 +16,5 @@ require ODR_DIR . '/inc/setup.php';
 require ODR_DIR . '/inc/assets.php';
 require ODR_DIR . '/inc/acf-fields.php';
 require ODR_DIR . '/inc/seo.php';
+require ODR_DIR . '/inc/google.php';
 require ODR_DIR . '/inc/cf7.php';
