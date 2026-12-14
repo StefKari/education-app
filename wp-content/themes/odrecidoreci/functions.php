@@ -20,3 +20,4 @@ require ODR_DIR . '/inc/google.php';
 require ODR_DIR . '/inc/crawl.php';
 require ODR_DIR . '/inc/yoast.php';
 require ODR_DIR . '/inc/cf7.php';
+require ODR_DIR . '/inc/privacy.php';

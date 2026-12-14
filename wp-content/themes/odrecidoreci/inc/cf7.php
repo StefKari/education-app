@@ -49,7 +49,7 @@ function odr_cf7_form_template() {
 <label class="block"><span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy">Paket</span>[select* paket first_as_label data:odr_paketi default:get "Izaberite paket"]</label>
 <label class="block"><span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy">Kako ste čuli za nas</span>[select izvor first_as_label "Izaberite" "Preporuka" "Društvene mreže" "Internet pretraga" "Ostalo"]</label>
 <label class="block sm:col-span-2"><span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy">Napomena</span>[textarea napomena x4]</label>
-<div class="sm:col-span-2">[acceptance saglasnost]Saglasan/na sam sa obradom unetih podataka radi odgovora na moju prijavu.[/acceptance]</div>
+<div class="sm:col-span-2">[acceptance saglasnost]Saglasan/na sam sa obradom unetih podataka radi odgovora na moju prijavu, u skladu sa <a href="/politika-privatnosti/" target="_blank">Politikom privatnosti</a>.[/acceptance]</div>
 </div>
 [submit class:btn class:btn-primary "Pošalji prijavu"]
 FORM;

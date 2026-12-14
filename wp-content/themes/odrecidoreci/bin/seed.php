@@ -207,6 +207,8 @@ $opts  = array(
 	'site_logo'               => $ids['logo'],
 	'footer_text'             => 'Gradimo znanje i veru u sopstvene mogućnosti.',
 	'footer_copyright'        => 'OD REČI DO REČI',
+	'footer_credit_text'      => 'Kari',
+	'footer_credit_url'       => 'https://www.linkedin.com/in/stefan-karadzic-25409319a/',
 	'seo_default_description' => 'Pripremna nastava za malu maturu – po preporuci onih koji su već ostvarili svoje rezultate.',
 	'seo_default_image'       => $ids['hero'],
 	'contact_address'         => 'Vojvode Stepe 353, Beograd',
@@ -509,6 +511,10 @@ if ( defined( 'WPSEO_VERSION' ) && class_exists( 'WPSEO_Options' ) ) {
 	WPSEO_Options::set( 'enable_xml_sitemap', true );
 	WP_CLI::log( 'Yoast settings saved' );
 }
+
+// Privacy policy page (content stays editable; not overwritten on reseed).
+$privacy_id = odr_install_privacy_page();
+WP_CLI::log( 'Privacy policy page #' . $privacy_id );
 
 flush_rewrite_rules( false );
 WP_CLI::success( 'Content imported.' );

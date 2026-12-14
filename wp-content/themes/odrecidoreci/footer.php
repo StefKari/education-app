@@ -48,7 +48,24 @@ $odr_contact = odr_contact();
 			</address>
 		</div>
 	</div>
-	<div class="border-t border-on-dark/10 py-6 text-center text-xs">&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . odr_opt( 'footer_copyright', get_bloginfo( 'name' ) ) ); ?></div>
+	<div class="border-t border-on-dark/10 py-6 text-center text-xs">
+		&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . odr_opt( 'footer_copyright', get_bloginfo( 'name' ) ) ); ?>
+		<?php if ( get_privacy_policy_url() ) : ?>
+			<span class="mx-2" aria-hidden="true">·</span><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>" class="underline underline-offset-4 hover:text-gold"><?php echo esc_html( get_the_title( (int) get_option( 'wp_page_for_privacy_policy' ) ) ); ?></a>
+		<?php endif; ?>
+		<?php
+		$odr_credit     = odr_opt( 'footer_credit_text', 'Kari' );
+		$odr_credit_url = odr_opt( 'footer_credit_url', 'https://www.linkedin.com/in/stefan-karadzic-25409319a/' );
+		if ( $odr_credit ) :
+			?>
+			<span class="mx-2" aria-hidden="true">·</span>Created by:
+			<?php if ( $odr_credit_url ) : ?>
+				<a href="<?php echo esc_url( $odr_credit_url ); ?>" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-gold"><?php echo esc_html( $odr_credit ); ?></a>
+			<?php else : ?>
+				<?php echo esc_html( $odr_credit ); ?>
+			<?php endif; ?>
+		<?php endif; ?>
+	</div>
 </footer>
 
 <?php wp_footer(); ?>
