@@ -38,13 +38,15 @@ $odr_notice  = odr_opt( 'notice_enabled', true ) ? odr_lines( odr_opt( 'notice_t
 			<h1 class="mt-4 text-5xl !text-on-dark md:text-6xl xl:text-7xl">
 				<?php
 				$odr_last = count( $odr_words ) - 1;
+				// The title always breaks into two equal halves ("OD REČI / DO REČI") on every screen width.
+				$odr_half = $odr_last > 0 ? (int) ceil( count( $odr_words ) / 2 ) - 1 : -1;
 				foreach ( $odr_words as $odr_i => $odr_word ) {
 					printf(
 						'<span class="hero-rise inline-block%s" style="animation-delay:%.2fs">%s</span>%s',
 						$odr_i === $odr_last && $odr_last > 0 ? ' !text-gold' : '',
 						0.3 + $odr_i * 0.15,
 						esc_html( $odr_word ),
-						$odr_i < $odr_last ? ' ' : ''
+						$odr_i === $odr_half ? ' <br>' : ( $odr_i < $odr_last ? ' ' : '' )
 					);
 				}
 				?>
