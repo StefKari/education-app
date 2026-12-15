@@ -63,13 +63,13 @@ if ( $odr_detailed ) :
 				</ul>
 			<?php endif; ?>
 			<?php if ( $odr_steps ) : ?>
-				<ol class="mt-16 grid gap-6 md:grid-cols-2 md:gap-8">
+				<ol class="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">
 					<?php foreach ( $odr_steps as $odr_i => $odr_step ) : ?>
-						<li class="reveal flex h-full gap-6 rounded-2xl border border-border bg-background p-8 shadow-soft md:p-10" style="transition-delay:<?php echo (int) $odr_i * 100; ?>ms">
-							<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-card font-serif text-3xl font-semibold text-navy" aria-hidden="true"><?php echo (int) $odr_i + 1; ?></div>
+						<li class="reveal flex h-full items-center gap-4 rounded-2xl border border-border bg-background px-5 py-4 shadow-soft md:gap-5 md:px-6 md:py-5" style="transition-delay:<?php echo (int) $odr_i * 100; ?>ms">
+							<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-card font-serif text-xl font-semibold text-navy md:h-11 md:w-11" aria-hidden="true"><?php echo (int) $odr_i + 1; ?></div>
 							<div>
 								<p class="eyebrow desktop-eyebrow"><?php echo esc_html( $odr_label . ' ' . ( $odr_i + 1 ) ); ?></p>
-								<p class="mt-3 leading-relaxed text-foreground md:text-xl"><?php echo esc_html( $odr_step ); ?></p>
+								<p class="mt-1 leading-snug text-foreground md:text-lg"><?php echo esc_html( $odr_step ); ?></p>
 							</div>
 						</li>
 					<?php endforeach; ?>

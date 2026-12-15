@@ -218,7 +218,7 @@ $opts  = array(
 	'contact_email'           => 'centar@odrecidoreci.rs',
 	'contact_instagram'       => '@od.reci.do.reci',
 	'contact_instagram_url'   => 'https://instagram.com/od.reci.do.reci',
-	'contact_maps_url'        => 'https://www.google.com/maps/search/?api=1&query=Vojvode+Stepe+353%2C+Beograd',
+	'contact_maps_url'        => 'https://share.google/oStnEPTeb6QjU75GR',
 	'notice_enabled'          => 1,
 	'notice_text'             => "JANUARSKE GRUPE KREĆU 23.1.\nBROJ MESTA JE OGRANIČEN!",
 	'cta_eyebrow'             => 'KONTAKT',
@@ -227,7 +227,7 @@ $opts  = array(
 	'about_eyebrow'           => 'O nama',
 	'about_title'             => 'Ko smo mi?',
 	'about_title_alt'         => 'Misija i vizija',
-	'about_intro'             => "Edukativni centar OD REČI DO REČI nastao je iz želje da, uz podršku i strpljenje, izgradimo sigurno znanje i samopouzdanje kod svakog učenika. Na Voždovcu u Beogradu radimo sa osnovcima i srednjoškolcima, individualno i u malim grupama od 4 do 6 učenika.\nIza našeg imena stoje dugogodišnje iskustvo, posvećen rad sa decom i puno truda. Najveća potvrda našeg rada su stvarni rezultati đaka i poverenje roditelja, zahvaljujući kojem najveći broj đaka dolazi upravo po preporuci!",
+	'about_intro'             => "Edukativni centar OD REČI DO REČI nastao je iz želje da, uz podršku i strpljenje, izgradimo sigurno znanje i samopouzdanje kod svakog učenika.\nIza našeg imena stoje dugogodišnje iskustvo, posvećen rad sa decom i puno truda. Najveća potvrda našeg rada su stvarni rezultati đaka i poverenje roditelja, zahvaljujući kojem najveći broj đaka dolazi upravo po preporuci!\nRadimo sa osnovcima i srednjoškolcima, individualno i u malim grupama od 4 do 6 učenika.",
 	'mission_title'           => 'Misija',
 	'mission_text'            => 'Naša misija je da kroz strpljiv, sistematičan i redovan rad izgradimo trajno znanje i time pomognemo đacima da steknu sigurnost u sebe, razumeju gradivo i ostvare svoj pun potencijal.',
 	'vision_title'            => 'Vizija',
@@ -342,8 +342,8 @@ $opts  = array(
 		array( 'question' => 'Kakvo predznanje je potrebno da bi se dete upisalo na program pripremne nastave?', 'answer' => 'Predznanje deteta nije preduslov za upis. Program pripremne nastave osmišljen je tako da krećemo od samih osnova i detaljno prelazimo celokupno gradivo iz srpskog jezika i matematike. Na prvom času radimo ulazno testiranje, kako bismo procenili trenutni nivo znanja i od početka pratili napredak svakog učenika.' ),
 		array( 'question' => 'Da li se đaci testiraju na programu pripremne nastave?', 'answer' => 'Da. Na početku prvog časa radi se ulazno testiranje radi procene trenutnog nivoa znanja. Kasnije učenici na kraju svakog meseca imaju redovna testiranja koja obuhvataju celokupno do tada pređeno gradivo. Na taj način redovno pratimo napredak i postepeno gradimo sigurnost za završni ispit.' ),
 		array( 'question' => 'Šta ako je dete sprečeno da dođe na čas zbog bolesti ili drugih neplaniranih okolnosti?', 'answer' => 'Kada je učenik sprečen da prisustvuje času zbog bolesti ili drugih neplaniranih okolnosti, dostavljamo mu materijal sa tog časa. Tako može da nadoknadi propušteno gradivo i ne gubi kontinuitet u radu. Sve što je ostalo nejasno pojašnjavamo na početku narednog časa, kada zajedno prolazimo kroz domaće zadatke.' ),
-		array( 'question' => 'Da li đaci dobijaju domaće zadatke?', 'answer' => 'Da. Domaći zadaci su obavezni posle svakog časa. Na početku narednog časa zajedno prolazimo kroz zadatke i pojašnjavamo sve što je bilo nejasno. Redovnost u izradi domaćih zadataka deo je mesečnog izveštaja koji roditelji dobijaju na mejl, zajedno sa pregledom pređenog gradiva i odnosom učenika prema radu.' ),
-		array( 'question' => 'Da li je moguće individualno se pripremati za malu maturu?', 'answer' => 'Da, moguće je. Individualna priprema se u potpunosti prilagođava tempu i potrebama učenika, uz fleksibilnije termine. Nastava se održava uživo ili onlajn, a cena individualnog dvočasa je 3.000 dinara. Kao i u grupi, učenik ima obavezne domaće zadatke, redovna testiranja i mesečne izveštaje o radu.' ),
+		array( 'question' => 'Da li đaci dobijaju domaće zadatke?', 'answer' => 'Da. Domaći zadaci su obavezni posle svakog časa. Na početku narednog časa zajedno prolazimo kroz zadatke i pojašnjavamo sve što je bilo nejasno. Redovnost u izradi domaćih zadataka je ključna za napredak i deo je mesečnog izveštaja koji roditelji dobijaju na mejl, zajedno sa pregledom pređenog gradiva i odnosom učenika prema radu.' ),
+		array( 'question' => 'Da li je moguće individualno se pripremati za malu maturu?', 'answer' => 'Da, moguće je. Individualna priprema se u potpunosti prilagođava tempu i potrebama učenika, uz fleksibilnije termine. Kao i u grupi, učenik ima obavezne domaće zadatke, redovna testiranja i mesečne izveštaje o radu.' ),
 	),
 );
 foreach ( $opts as $name => $value ) {
@@ -377,7 +377,7 @@ $page_fields = array(
 		'story_image'      => $ids['hero'],
 		'story_eyebrow'    => 'Naša priča',
 		'story_title'      => 'OD REČI DO REČI',
-		'story_content'    => '<p>' . str_replace( "\n", '</p><p>', $opts['about_intro'] ) . '</p><p>Radimo sa učenicima osnovnih i srednjih škola. Pripremamo đake za prijemne ispite, ali im takođe pomažemo i u savladavanju redovnog školskog gradiva.</p><p>Nastava se organizuje individualno i u malim grupama.</p><p>Na kraju svakog meseca roditeljima na mejl dostavljamo detaljan izveštaj o napretku svakog učenika. Izveštaj obuhvata pregled pređenog gradiva, redovnost u izradi domaćih zadataka, opšti utisak i odnos prema radu, kao i jasne smernice šta je potrebno dodatno utvrditi.</p>',
+		'story_content'    => '<p>Edukativni centar OD REČI DO REČI nastao je iz želje da, uz podršku i strpljenje, izgradimo sigurno znanje i samopouzdanje kod svakog učenika.</p><p>Iza našeg imena stoje dugogodišnje iskustvo, posvećen rad sa decom i puno truda.</p><p>Najveća potvrda našeg rada su stvarni rezultati đaka i poverenje roditelja, zahvaljujući kojem najveći broj đaka dolazi upravo po preporuci!</p><p>Radimo sa učenicima osnovnih i srednjih škola. Pripremamo đake za prijemne ispite, ali im takođe pomažemo i u savladavanju redovnog školskog gradiva.</p><p>Nastava se organizuje individualno i u malim grupama.</p><p>Na kraju svakog meseca roditeljima na mejl dostavljamo detaljan izveštaj o napretku svakog učenika. Izveštaj obuhvata pregled pređenog gradiva, redovnost u izradi domaćih zadataka, opšti utisak i odnos prema radu, kao i jasne smernice šta je potrebno dodatno utvrditi.</p>',
 	),
 	'predmeti' => array(
 		'hero_eyebrow'     => 'Predmeti',
@@ -438,6 +438,7 @@ $page_fields = array(
 		'hero_center'      => 0,
 		'form_title'       => 'Formular za upis',
 		'form_id'          => $form_id,
+		'map_query'        => 'Edukativni centar Od reči do reči, Vojvode Stepe 353, Beograd',
 		'map_link_text'    => 'Otvori lokaciju na Google mapama',
 	),
 );

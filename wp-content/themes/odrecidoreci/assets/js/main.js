@@ -61,6 +61,53 @@
 		}
 	});
 
+	// Gallery strips on phones/tablets: auto-scroll faster than the CSS marquee and let visitors swipe.
+	// The track holds every photo twice, so wrapping at half of its width keeps the loop seamless.
+	var galleryQuery = window.matchMedia('(max-width: 1023px), (pointer: coarse)');
+	var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (galleryQuery.matches) {
+		document.querySelectorAll('.gal-strip').forEach(function (strip) {
+			var track = strip.querySelector('.gal-track');
+			if (!track) { return; }
+			strip.classList.add('is-swipe');
+			if (reducedMotion) { return; }
+			var dir = track.classList.contains('gal-reverse') ? -1 : 1;
+			var speed = 45; // px per second
+			var pos = 0, last = 0, visible = false, held = false, resumeTimer = 0;
+			var half = function () { return track.scrollWidth / 2; };
+			var wrap = function (value) { var h = half(); return h > 0 ? ((value % h) + h) % h : 0; };
+			if (dir < 0) { pos = wrap(half() - 1); strip.scrollLeft = pos; }
+			var step = function (now) {
+				if (!visible || held) { last = 0; return; }
+				if (last) { pos = wrap(pos + dir * speed * (now - last) / 1000); strip.scrollLeft = pos; }
+				last = now;
+				requestAnimationFrame(step);
+			};
+			var start = function () { if (visible && !held) { last = 0; requestAnimationFrame(step); } };
+			var hold = function () { held = true; clearTimeout(resumeTimer); };
+			var release = function () {
+				clearTimeout(resumeTimer);
+				resumeTimer = setTimeout(function () { pos = wrap(strip.scrollLeft); strip.scrollLeft = pos; held = false; start(); }, 2500);
+			};
+			strip.addEventListener('touchstart', hold, { passive: true });
+			strip.addEventListener('touchend', release, { passive: true });
+			strip.addEventListener('touchcancel', release, { passive: true });
+			strip.addEventListener('pointerdown', hold);
+			strip.addEventListener('pointerup', release);
+			strip.addEventListener('wheel', function () { hold(); release(); }, { passive: true });
+			strip.addEventListener('scroll', function () {
+				// While the visitor swipes, keep the loop endless in both directions.
+				if (!held) { return; }
+				var h = half();
+				if (strip.scrollLeft >= h) { strip.scrollLeft -= h; } else if (strip.scrollLeft <= 0) { strip.scrollLeft += h; }
+			}, { passive: true });
+			new IntersectionObserver(function (entries) {
+				visible = entries[0].isIntersecting;
+				start();
+			}).observe(strip);
+		});
+	}
+
 	// Scroll reveal.
 	var items = document.querySelectorAll('.reveal');
 	if (!('IntersectionObserver' in window)) {
