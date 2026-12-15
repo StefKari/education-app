@@ -46,7 +46,7 @@ function odr_analytics_ids() {
 add_action(
 	'wp_footer',
 	function () {
-		if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
+		if ( ! odr_tracking_allowed() ) {
 			return;
 		}
 		$ids = odr_analytics_ids();
@@ -88,12 +88,14 @@ add_action(
 // Form submissions are tracked in assets/js/main.js (dataLayer / gtag event "create_lead").
 
 /**
- * Whether tracking code may be printed (logged-in editors are not tracked).
+ * Whether tracking code may be printed. Printed for everyone, logged-in editors included,
+ * so the code is visible on the front end and GTM Preview / Tag Assistant work;
+ * filter "odr_tracking_allowed" to exclude someone. Internal traffic is filtered in GA4.
  *
  * @return bool
  */
 function odr_tracking_allowed() {
-	return ! ( is_user_logged_in() && current_user_can( 'edit_posts' ) );
+	return (bool) apply_filters( 'odr_tracking_allowed', true );
 }
 
 /**
