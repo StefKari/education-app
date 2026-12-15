@@ -10,10 +10,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Google Search Console verification token for odrecidoreci.rs (public by design).
+const ODR_GOOGLE_VERIFICATION = 'TwcyDLa_RejntV2DY2TK1HtnT8DeeveRZ3vvfYW0Wtg';
+
 add_action(
 	'wp_head',
 	function () {
-		$google = trim( (string) odr_opt( 'google_site_verification' ) );
+		// Admin value wins; the constant keeps the Search Console verification even if the option is lost.
+		$google = trim( (string) odr_opt( 'google_site_verification', ODR_GOOGLE_VERIFICATION ) );
 		$bing   = trim( (string) odr_opt( 'bing_site_verification' ) );
 		if ( $google ) {
 			printf( '<meta name="google-site-verification" content="%s">' . "\n", esc_attr( $google ) );
