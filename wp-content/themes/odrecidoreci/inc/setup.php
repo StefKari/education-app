@@ -142,3 +142,20 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Favicons at the sizes browsers and Google expect (32 px, ICO 16/32/48, 180 px Apple, 192 px Android),
+ * served from the theme instead of the core site icon, whose generated sizes were wrong.
+ */
+remove_action( 'wp_head', 'wp_site_icon', 99 );
+add_action(
+	'wp_head',
+	function () {
+		$base = ODR_URI . '/assets/icons/';
+		printf( '<link rel="icon" href="%s" sizes="48x48">' . "\n", esc_url( $base . 'favicon.ico' ) );
+		printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( $base . 'favicon-32.png' ) );
+		printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( $base . 'icon-192.png' ) );
+		printf( '<link rel="apple-touch-icon" href="%s" sizes="180x180">' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
+	},
+	99
+);
