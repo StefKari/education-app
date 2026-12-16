@@ -465,7 +465,7 @@ foreach ( $page_fields as $slug => $fields ) {
  * SEO titles and descriptions (pattern: main keyword first | brand, title max 60, description max 155).
  */
 $seo_meta = array(
-	'pocetna' => array( 'Priprema za malu maturu Beograd | OD REČI DO REČI', 'Priprema za malu maturu iz srpskog jezika i matematike u grupama od 4 do 6 učenika. Časovi uživo, vikendom, na Voždovcu. Pozovite +381 61 691 5242.', 'priprema za malu maturu' ),
+	'pocetna' => array( 'Priprema za malu maturu Beograd | OD REČI DO REČI', 'Priprema za malu maturu - srpski jezik i matematika, u grupama od 4 do 6 učenika. Po preporuci onih koji su već ostvarili svoje rezultate.', 'priprema za malu maturu' ),
 	'o-nama' => array( 'Edukativni centar Voždovac, Beograd | OD REČI DO REČI', 'Edukativni centar OD REČI DO REČI na Voždovcu: individualna i grupna nastava za osnovce i srednjoškolce, uz mesečne izveštaje o napretku za roditelje.', 'edukativni centar Voždovac' ),
 	'predmeti' => array( 'Časovi srpskog jezika i matematike | OD REČI DO REČI', 'Časovi srpskog jezika i matematike za malu maturu i redovno gradivo, kao i individualni časovi hemije, fizike i engleskog. Vojvode Stepe 353, Beograd.', 'časovi srpskog jezika i matematike' ),
 	'nastava' => array( 'Pripremna nastava za malu maturu | OD REČI DO REČI', 'Pripremna nastava za malu maturu: časovi od 90 minuta, grupe od 4 do 6 učenika, obavezni domaći zadaci, mesečna testiranja i simulacije prijemnog ispita.', 'pripremna nastava za malu maturu' ),
